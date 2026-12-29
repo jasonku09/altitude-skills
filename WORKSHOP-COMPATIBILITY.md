@@ -123,6 +123,12 @@ See [Cursor's transport contract](CURSOR-SUPPORT.md#transport-contract) for path
 conversion and platform scope, and [its Windows CI coverage](CURSOR-SUPPORT.md#native-windows-workspace-roots-ci)
 for verification limits.
 
+Plugin 0.10.5 moves no floor and needs no new CLI. Tutors no longer send learners to the web to
+edit their journey: new ideas go to the journey's parking lot with `altitude emit seed-parked --stdin`
+(CLI 0.11.0), and plan changes go to support. Deploy the server that adds `seed_parked` notes to the
+parking lot before publishing plugin 0.10.5; an older server only shows them on the session timeline.
+The generated plan's first line changed too, and `begin` recognises both the old and new versions.
+
 The graded lesson-start review adds no floor either. When `due_review` carries an
 `ask`, the tutor asks that kind of question and sends the answer with
 `--review <concept-id>` (key `review` under `emit --stdin`) and no verdict, and the
