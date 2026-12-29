@@ -49,7 +49,7 @@ Run every `altitude task --json` in this skill as `altitude task --json --sessio
 - One command at a time. The learner types setup commands in their own terminal, tells you what happened, and gets an explanation before the next command. **The first time you dictate a command, say where it goes** — a beginner should not have to guess. If you are running in Claude Code, add the shortcut in one line: a message starting with `!` (`!mkdir my-project`) runs as a shell command without leaving the session, and its output lands right in the conversation. Say it once and move on. In any other agent, or when you cannot tell which one you are in, point them at their terminal and say nothing about `!` — it is a Claude Code affordance, not a universal one.
 - **Understanding checks probe forward, never backward.** Never ask the learner to restate something you just explained: the answer is two lines up on their screen, reading it back teaches nothing, and it spends the trust every later check depends on. Ask instead for a **prediction, an application, or a consequence** — not "what do you think `.altitude` is there for?" seconds after you told them, but "what would break if you deleted it?" or "say you clone this project onto a second computer tomorrow — what has to happen before Altitude sees your work again?"
 - Dictate every command for the platform and shell the learner is actually on. You are running on their machine, so read the host platform from your environment instead of defaulting to macOS/Linux. On Windows, run **Match their shell** below before the first setup command — detect it, never ask the learner to name a shell or install a different one. When a command you gave fails because it was wrong for their system, own it immediately and plainly — a beginner's default assumption is that they broke it, and this is their first session.
-- Never overwrite a learner-authored `learning/plan.md`. Only a plan whose first line is the exact generated marker below may be refreshed from the server.
+- Never overwrite a learner-authored `learning/plan.md`. Only a plan whose first line starts with `<!-- altitude:generated from your journey` may be refreshed from the server.
 - Never duplicate application setup that the journey already teaches. In particular, leave `git init`, scaffolding, and project tool installation to the journey's tasks when its first section covers them.
 
 ## Match their shell
@@ -100,11 +100,7 @@ The envelope may also carry `update_available`. Deliberately do nothing with it 
 
 When a journey is present but the current directory is not bound, inspect `learning/plan.md` before doing anything else.
 
-If it exists and its first line is not exactly:
-
-`<!-- altitude:generated from your journey — local edits don't sync; park ideas in a lesson or edit on the web -->`
-
-stop. Never overwrite or rename it. Explain the three options honestly:
+If it exists and its first line does not start with `<!-- altitude:generated from your journey`, stop. Never overwrite or rename it. Explain the three options honestly:
 
 1. Keep this project in the free method. Its plan is theirs, and `/next-lesson` continues to work as it always has.
 2. Start the paid journey in a fresh folder. Offer to guide them through creating it now.
@@ -138,7 +134,7 @@ Render exactly this structure:
 
 1. The first line is this byte-exact generated marker:
 
-   `<!-- altitude:generated from your journey — local edits don't sync; park ideas in a lesson or edit on the web -->`
+   `<!-- altitude:generated from your journey — local edits don't sync; park ideas in a lesson -->`
 2. Add a blank line, then `# <journey.title>`.
 3. If `summary` is non-null and non-empty, add a blank line and its text verbatim.
 4. If `build_brief` is non-null and non-empty, add `## Locked decisions` surrounded by blank lines, then append the markdown string verbatim. Do not summarize, reflow, reorder, or reinterpret it.
