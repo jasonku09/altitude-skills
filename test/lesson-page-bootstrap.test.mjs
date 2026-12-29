@@ -44,11 +44,11 @@ const FREE = "skills/next-lesson/references/free-mode.md";
 // its paid-mode section, and the lesson-page bootstrap paragraph. Refreshed for
 // Jason's approved 2026-10-12 feedback question and acknowledgement guidance, and
 // again when the paid-mode rules moved into SKILL.md (pointer wording only).
-const SKILL_FEEDBACK_SHA256 = "1c18c9be9d9d2eaa384eddb5c38d274062336ec059832e0838261efa9b9b4ac4";
+const SKILL_FEEDBACK_SHA256 = "20c26a9fe58c00238f08255673f99c4fc8640e4a8765f456a0869e4a479dd57b";
 // sha256 of SKILL.md's paid-mode section without its lesson-page bootstrap paragraph
 // (includes the 2026-10-12 learner brief paragraph). Refreshed when the section moved
 // out of references/paid-mode.md (relocation wording only).
-const PAID_BODY_FEEDBACK_SHA256 = "1d284aa9b88b8c6203ff888b88088d37c3f32178b834cdddaeeaa62f0216eef8";
+const PAID_BODY_FEEDBACK_SHA256 = "eadb92617ca4c93c3e032d62a019935b3f8e2221fe2150c2f5a0485b52825d8c";
 
 const SKILL_RULE_START = "**The lesson page (paid mode).**";
 const PAID_RULE_START = "**The lesson page:**";

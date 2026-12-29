@@ -280,11 +280,11 @@ test("the thin client emits only the existing event vocabulary — no skip or ma
 
   const emitted = [...combined.matchAll(/altitude emit ([a-z-]+)/g)].map((m) => m[1]);
   assert.equal(emitted.length > 0, true, "the paid evidence path lost its emit commands");
-  // Feedback is a learner-text claim, never a skip or mastery mutation.
+  // Feedback and parked ideas are learner-text claims, never a skip or mastery mutation.
   assert.deepEqual(
     [...new Set(emitted)].sort(),
-    ["lesson-feedback", "quiz-moment", "task-completed"],
-    "next-lesson may only emit the pre-existing events plus lesson-feedback; a skip/mastery mutation belongs to the server and the map UI",
+    ["lesson-feedback", "quiz-moment", "seed-parked", "task-completed"],
+    "next-lesson may only emit the pre-existing events plus lesson-feedback and seed-parked; a skip/mastery mutation belongs to the server and the map UI",
   );
 });
 

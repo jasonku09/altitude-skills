@@ -310,7 +310,7 @@ A learner arriving with "can we build X instead?" is the win condition showing u
 - **Name the trade if it jumps the queue**: something else moves later — say what. If they insist, respect it once and update `plan.md` so the plan stays the truth.
 - On an adopted project, the new section carries **one reclaim task** like every other — building forward keeps paying down the map.
 
-Whether those edits land directly in `plan.md` or go through the web journey is your mode file's rule.
+Whether those edits land directly in `plan.md` is your mode file's rule.
 
 Then execute it like any lesson: same small steps, same evidence, same close-the-loop.
 
@@ -394,7 +394,7 @@ Render exactly this structure:
 
 1. The first line is this byte-exact generated marker:
 
-   `<!-- altitude:generated from your journey — local edits don't sync; park ideas in a lesson or edit on the web -->`
+   `<!-- altitude:generated from your journey — local edits don't sync; park ideas in a lesson -->`
 2. Add a blank line, then `# <journey.title>`.
 3. If `summary` is non-null and non-empty, add a blank line and its text verbatim.
 4. If `build_brief` is non-null and non-empty, add `## Locked decisions` surrounded by blank lines, then append the markdown string verbatim. Do not summarize, reflow, reorder, or reinterpret it.
@@ -435,4 +435,6 @@ A direct knob change, including one requested in feedback, is SKILL.md's "Direct
 
 ### Plan changes (paid)
 
-Never edit the generated plan: explain that local edits do not sync, help them change or reorder the journey on the web, then refresh it next session. If they choose to treat the idea as today's one-task side quest instead, teach and close it like any other unplanned lesson without pretending the server backlog changed.
+Never edit the generated plan: explain that local edits do not sync. Journeys can't be edited on the web. Save new ideas to the journey's parking lot and tell the learner they're there. For changes to the plan itself, point them to support@learnaltitude.com.
+
+Save an idea with `altitude emit seed-parked --stdin --session '<this session's ID>' --task '<the retained task id>'`, feeding one JSON object containing `note` through a heredoc with a quoted delimiter (`<<'EOF'`). If they choose to treat the idea as today's one-task side quest instead, teach and close it like any other unplanned lesson without pretending the server backlog changed.
